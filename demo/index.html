@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#eff3ed">
+  <title>Диктовка · GratiFlow Speech</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./main.js"></script>
+</head>
+<body>
+  <header>
+    <svg viewBox="0 0 36 36" width="36" height="36" fill="none" aria-hidden="true">
+      <rect width="36" height="36" rx="11" fill="#115748"/>
+      <path d="M8 16v4m5-9v14m5-18v22m5-16v10m5-7v4" stroke="#dcffa2" stroke-width="2.6" stroke-linecap="round"/>
+    </svg>
+    <strong>GratiFlow <span>Speech</span></strong>
+    <a href="https://github.com/assurrussa/speech" rel="noreferrer">GitHub ↗</a>
+  </header>
+  <main>
+    <h1>Голос в текст</h1>
+    <p>Распознавание работает в браузере. Аудио и текст остаются на устройстве.</p>
+    <section aria-label="Диктовка">
+      <div class="top">
+        <label for="language">Язык речи</label>
+        <select id="language" disabled>
+          <option value="ru">Русский</option>
+          <option value="en">English</option>
+          <option value="uk">Українська</option>
+        </select>
+      </div>
+      <div class="actions">
+        <button id="install" disabled>Установить модель</button>
+        <button id="record" hidden>Начать запись</button>
+        <button id="stop" hidden>Завершить</button>
+        <button id="cancel" class="secondary" hidden>Отменить</button>
+      </div>
+      <progress hidden aria-label="Загрузка модели"></progress>
+      <div id="status" role="status">Проверяем браузер…</div>
+      <div class="output">
+        <label for="transcript">Расшифровка</label>
+        <button class="link" id="clear" disabled>Очистить</button>
+      </div>
+      <textarea id="transcript" rows="5" readonly placeholder="Здесь появится текст вашей записи"></textarea>
+    </section>
+    <footer><span>TinyASR · RU / EN / UK</span><span>Отмена записи — Esc</span></footer>
+  </main>
+</body>
+</html>

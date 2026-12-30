@@ -1,0 +1,67 @@
+{
+  "name": "@gratiflow/speech",
+  "version": "0.2.0",
+  "description": "Offline speech recognition with pluggable drivers and optional microphone capture",
+  "type": "module",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/assurrussa/speech.git"
+  },
+  "keywords": [
+    "speech-recognition",
+    "offline",
+    "browser",
+    "tinyasr",
+    "webassembly"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./capture": {
+      "types": "./dist/capture.d.ts",
+      "import": "./dist/capture.js"
+    },
+    "./tinyasr": {
+      "types": "./dist/drivers/tinyasr/driver.d.ts",
+      "import": "./dist/drivers/tinyasr/driver.js"
+    },
+    "./manifest.json": "./assets/manifest.json"
+  },
+  "bin": {
+    "gratiflow-speech-prepare": "tools/prepare.mjs"
+  },
+  "files": [
+    "dist",
+    "assets/manifest.json",
+    "assets/licenses",
+    "tools/prepare.mjs"
+  ],
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run tests",
+    "build": "node tools/build.mjs",
+    "prepack": "npm run build",
+    "test:consumer": "node tests/consumer/verify.mjs",
+    "test:gratiday": "node tests/consumer/gratiday.mjs",
+    "check": "npm run typecheck && node tools/check-tests.mjs && npm run test:package",
+    "test:package": "node tests/consumer/package.mjs",
+    "compare": "node tests/consumer/verify.mjs --compare",
+    "test:demo": "npm run build && node tests/consumer/demo.mjs",
+    "demo:prepare": "node tools/prepare.mjs demo/public/models",
+    "demo": "npm run build && node tools/demo.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.5",
+    "playwright-core": "1.65.1",
+    "typescript": "5.9.3",
+    "vite": "8.4.6",
+    "vitest": "4.1.12"
+  }
+}

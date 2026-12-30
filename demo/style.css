@@ -1,0 +1,35 @@
+:root {
+  font: 16px/1.5 system-ui, sans-serif;
+  background: #eff3ed;
+  color: #17352b;
+}
+* { box-sizing: border-box }
+body { margin: 0 auto; width: min(100% - 32px, 640px) }
+header, footer, .top, .actions, .output { display: flex; align-items: center; gap: 12px }
+header { padding: 28px 0; font-size: 19px; letter-spacing: -.5px }
+header span { font-weight: 400 }
+header a { margin-left: auto; font-size: 14px; letter-spacing: 0 }
+h1 { font-size: clamp(36px, 8vw, 56px); letter-spacing: -.055em; line-height: 1.1; margin: 5vh 0 12px }
+p { max-width: 470px; margin: 0 0 26px; color: #405b51 }
+section { padding: clamp(18px, 4vw, 32px); background: white; border: 1px solid #d5e0d6; border-radius: 22px }
+.top, .output, footer { justify-content: space-between }
+label { font-weight: 600 }
+button, select, textarea { font: inherit; color: inherit; border-radius: 10px }
+button, select { min-height: 44px; cursor: pointer; padding: 8px 14px; font-weight: 550 }
+select { background: white; border: 1px solid #c1d0c6 }
+button { border: 0; color: white; background: #115748 }
+button:enabled:hover { filter: brightness(1.13) }
+:disabled { opacity: .58; cursor: default }
+:focus-visible { outline: 3px solid #bd6b16; outline-offset: 3px }
+.actions { margin: 24px 0 10px; flex-wrap: wrap }
+.actions button { min-height: 54px; flex: auto }
+#stop { background: #a23635 }
+.secondary { background: #e8efeb; color: #174437 }
+progress { accent-color: #115748; width: 100% }
+#status, footer { color: #4a655b; font-size: 14px }
+#status[data-error] { color: #a23635 }
+.output { margin: 20px 0 6px }
+a, .link { color: #115748 }
+.link { font-size: 14px; background: transparent; padding-right: 0 }
+textarea { width: 100%; padding: 16px; border: 1px solid #d5e0d6; resize: vertical; font-size: 18px; display: block }
+footer { margin: 15px 0 32px; flex-wrap: wrap; font-size: 13px }

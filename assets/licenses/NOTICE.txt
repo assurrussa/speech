@@ -1,0 +1,8 @@
+TinyASR, en-ru-uk and WebAssembly runtime
+https://github.com/dkaraush/tinyasr/tree/c2e03f26442ab2e4b9e14c3919a85eede2f86d84
+Apache License 2.0 (TinyASR.txt). The runtime and model are unmodified.
+The Gratiday worker adapts the web example for an offline, single-thread session.
+
+Silero VAD
+https://github.com/snakers4/silero-vad
+MIT License (Silero-VAD.txt).
